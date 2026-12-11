@@ -1,0 +1,10 @@
+Experiment_ID,Vectorizer,Classifier,Best_Hyperparameter,Fake_Precision,Fake_Recall,Fake_F1,PR_AUC,Accuracy,TN,FP,FN,TP
+Exp_2,word,LinearSVC,{'class_weight': 'balanced'},0.9059,0.7196,0.8021,0.8415,0.984,2266,8,30,77
+Exp_8,combined,LinearSVC,{'class_weight': None},0.9595,0.6636,0.7845,0.8428,0.9836,2271,3,36,71
+Exp_7,combined,LogisticRegression,{'class_weight': 'balanced'},0.7217,0.7757,0.7477,0.8246,0.9765,2242,32,24,83
+Exp_5,char,LinearSVC,{'class_weight': None},0.9697,0.5981,0.7399,0.8097,0.9811,2272,2,43,64
+Exp_3,word,MultinomialNB,{'alpha': 0.1},0.859,0.6262,0.7243,0.7433,0.9786,2263,11,40,67
+Exp_1,word,LogisticRegression,{'class_weight': 'balanced'},0.6667,0.785,0.721,0.8183,0.9727,2232,42,23,84
+Exp_4,char,LogisticRegression,{'class_weight': 'balanced'},0.5267,0.7383,0.6148,0.7784,0.9584,2203,71,28,79
+Exp_9,combined,MultinomialNB,{'alpha': 0.1},0.478,0.7103,0.5714,0.7011,0.9521,2191,83,31,76
+Exp_6,char,MultinomialNB,{'alpha': 0.1},0.5596,0.5701,0.5648,0.6116,0.9605,2226,48,46,61

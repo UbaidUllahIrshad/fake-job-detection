@@ -1,0 +1,13 @@
+# Project Rules: Fake Job Detection
+
+1. **No Data Leakage Before Splitting**
+   - Never fit TF-IDF or any feature transformer before the 70/15/15 stratified split on EMSCAD.
+
+2. **Strict External Test Set Isolation**
+   - Keep `data/raw/pakistani_external_test.csv` completely isolated from training, feature selection, and hyperparameter tuning; use it only for final external evaluation.
+
+3. **Required Model & Feature Comparisons**
+   - Compare Logistic Regression, Linear SVM, and Multinomial Naive Bayes across Word-level TF-IDF, Character-level TF-IDF, and Combined Word+Character TF-IDF.
+
+4. **Required Evaluation Metrics**
+   - Always report fake-class Precision, Recall, F1-score, PR-AUC, Accuracy, and Confusion Matrices.

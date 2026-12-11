@@ -1,0 +1,19 @@
+{
+    "experiment_id": "Exp_8",
+    "vectorizer": "combined",
+    "classifier": "LinearSVC",
+    "best_hyperparameter": {
+        "class_weight": null
+    },
+    "metrics": {
+        "Fake_Precision": 0.9662921348314607,
+        "Fake_Recall": 0.8037383177570093,
+        "Fake_F1": 0.8775510204081632,
+        "PR_AUC": 0.927874812406285,
+        "Accuracy": 0.989920201595968,
+        "TN": 2271,
+        "FP": 3,
+        "FN": 21,
+        "TP": 86
+    }
+}
