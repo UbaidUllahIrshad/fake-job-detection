@@ -10,103 +10,103 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Minimal, mature dark theme — hides sidebar, removes default Streamlit chrome
+# Force clean light mode, hide sidebar & Streamlit chrome
 st.markdown(
     """
     <style>
-        /* Hide sidebar & toggle completely */
+        /* Hide sidebar & default menu completely */
         [data-testid="stSidebar"], [data-testid="collapsedControl"] { display: none !important; }
         #MainMenu, footer, header { visibility: hidden; }
 
-        /* Page canvas */
+        /* Light mode canvas */
         .stApp {
-            background-color: #09090B;
-            color: #E4E4E7;
+            background-color: #FFFFFF;
+            color: #18181B;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
         }
         .block-container {
-            max-width: 760px;
+            max-width: 740px;
             padding-top: 3.5rem;
             padding-bottom: 3rem;
         }
 
         /* Header */
         .fg-title {
-            font-size: 1.65rem;
+            font-size: 1.7rem;
             font-weight: 600;
             letter-spacing: -0.02em;
-            color: #FAFAFA;
+            color: #09090B;
             margin-bottom: 0.25rem;
         }
         .fg-subtitle {
-            font-size: 0.92rem;
-            color: #A1A1AA;
+            font-size: 0.93rem;
+            color: #52525B;
             margin-bottom: 1.75rem;
             line-height: 1.5;
         }
 
-        /* Input area */
+        /* Text area */
         .stTextArea textarea {
-            background-color: #111113 !important;
-            color: #F4F4F5 !important;
-            border: 1px solid #27272A !important;
-            border-radius: 8px !important;
+            background-color: #FAFAFA !important;
+            color: #18181B !important;
+            border: 1px solid #D4D4D8 !important;
+            border-radius: 6px !important;
             font-size: 0.93rem !important;
             line-height: 1.55 !important;
             padding: 0.9rem !important;
         }
         .stTextArea textarea:focus {
-            border-color: #52525B !important;
+            border-color: #18181B !important;
+            background-color: #FFFFFF !important;
             box-shadow: none !important;
         }
 
         /* Buttons */
         .stButton > button {
-            background-color: #18181B !important;
-            color: #E4E4E7 !important;
-            border: 1px solid #27272A !important;
+            background-color: #FFFFFF !important;
+            color: #27272A !important;
+            border: 1px solid #D4D4D8 !important;
             border-radius: 6px !important;
-            font-size: 0.85rem !important;
+            font-size: 0.84rem !important;
             font-weight: 500 !important;
             padding: 0.45rem 0.9rem !important;
-            transition: border-color 0.15s ease;
         }
         .stButton > button:hover {
-            border-color: #52525B !important;
-            background-color: #202024 !important;
+            background-color: #F4F4F5 !important;
+            border-color: #A1A1AA !important;
         }
         .stButton > button[kind="primary"] {
-            background-color: #FAFAFA !important;
-            color: #09090B !important;
-            border: 1px solid #FAFAFA !important;
-            font-weight: 600 !important;
+            background-color: #18181B !important;
+            color: #FFFFFF !important;
+            border: 1px solid #18181B !important;
+            font-weight: 500 !important;
         }
         .stButton > button[kind="primary"]:hover {
-            background-color: #E4E4E7 !important;
-            border-color: #E4E4E7 !important;
+            background-color: #27272A !important;
+            border-color: #27272A !important;
         }
 
         /* Result card */
         .fg-card {
             margin-top: 1.5rem;
             padding: 1.25rem 1.4rem;
-            border-radius: 8px;
-            background-color: #111113;
-            border: 1px solid #27272A;
+            border-radius: 6px;
+            background-color: #FAFAFA;
+            border: 1px solid #E4E4E7;
         }
-        .fg-card-fake { border-left: 3px solid #EF4444; }
-        .fg-card-gen  { border-left: 3px solid #10B981; }
+        .fg-card-fake { border-left: 3px solid #DC2626; }
+        .fg-card-gen  { border-left: 3px solid #059669; }
 
         .fg-verdict-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.35rem;
         }
         .fg-verdict {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 600;
-            color: #FAFAFA;
+            color: #09090B;
         }
         .fg-badge {
             font-size: 0.72rem;
@@ -116,12 +116,12 @@ st.markdown(
             padding: 0.2rem 0.55rem;
             border-radius: 4px;
         }
-        .fg-badge-fake { background: rgba(239,68,68,0.12); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.25); }
-        .fg-badge-gen  { background: rgba(16,185,129,0.12); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.25); }
+        .fg-badge-fake { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+        .fg-badge-gen  { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
 
         .fg-desc {
             font-size: 0.88rem;
-            color: #A1A1AA;
+            color: #52525B;
             margin-bottom: 1rem;
         }
 
@@ -130,7 +130,7 @@ st.markdown(
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 0.75rem;
-            border-top: 1px solid #27272A;
+            border-top: 1px solid #E4E4E7;
             padding-top: 0.9rem;
         }
         .fg-metric-label {
@@ -143,13 +143,13 @@ st.markdown(
         .fg-metric-val {
             font-size: 0.98rem;
             font-weight: 600;
-            color: #F4F4F5;
+            color: #09090B;
             font-variant-numeric: tabular-nums;
         }
 
         /* Footer & disclaimer */
         .fg-disclaimer {
-            margin-top: 1rem;
+            margin-top: 0.9rem;
             font-size: 0.78rem;
             color: #71717A;
             line-height: 1.5;
@@ -157,9 +157,9 @@ st.markdown(
         .fg-footer {
             margin-top: 2.5rem;
             padding-top: 1rem;
-            border-top: 1px solid #1E1E22;
+            border-top: 1px solid #E4E4E7;
             font-size: 0.76rem;
-            color: #52525B;
+            color: #71717A;
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
@@ -190,7 +190,6 @@ def margin_to_pct(margin: float) -> float:
 
 model = load_model()
 
-# Session state for sample buttons
 if "job_text" not in st.session_state:
     st.session_state.job_text = ""
 
@@ -208,17 +207,14 @@ SAMPLE_SCAM = (
     "to a personal mobile account number for ID card processing before your slot expires."
 )
 
-# Header
 st.markdown('<div class="fg-title">FraudGuard</div>', unsafe_allow_html=True)
 st.markdown(
     '<div class="fg-subtitle">'
-    'Automated screening for potentially fraudulent job advertisements. '
-    'Paste an English-language posting below to inspect its risk score.'
+    'Screening tool for potentially fraudulent English-language job advertisements.'
     '</div>',
     unsafe_allow_html=True,
 )
 
-# Sample actions
 c1, c2, c3, _ = st.columns([1.4, 1.3, 0.8, 2.5])
 with c1:
     if st.button("Load genuine sample", use_container_width=True):
@@ -230,7 +226,6 @@ with c3:
     if st.button("Clear", use_container_width=True):
         st.session_state.job_text = ""
 
-# Text input
 text_input = st.text_area(
     "Job advertisement text",
     value=st.session_state.job_text,
@@ -240,9 +235,7 @@ text_input = st.text_area(
 )
 st.session_state.job_text = text_input
 
-analyze = st.button("Analyze posting", type="primary", use_container_width=True)
-
-if analyze:
+if st.button("Analyze posting", type="primary", use_container_width=True):
     cleaned = clean_text(text_input)
     if not cleaned:
         st.warning("Paste a job advertisement before running the analysis.")
@@ -253,15 +246,11 @@ if analyze:
         token_count = len(cleaned.split())
 
         if is_fake:
-            card_cls = "fg-card fg-card-fake"
-            badge_cls = "fg-badge fg-badge-fake"
-            badge_txt = "High Risk"
+            card_cls, badge_cls, badge_txt = "fg-card fg-card-fake", "fg-badge fg-badge-fake", "High Risk"
             verdict = "Potentially Fraudulent"
             desc = "The text matches linguistic or payment-request patterns associated with recruitment scams."
         else:
-            card_cls = "fg-card fg-card-gen"
-            badge_cls = "fg-badge fg-badge-gen"
-            badge_txt = "Low Risk"
+            card_cls, badge_cls, badge_txt = "fg-card fg-card-gen", "fg-badge fg-badge-gen", "Low Risk"
             verdict = "Likely Genuine"
             desc = "The posting aligns with standard professional recruitment language."
 
@@ -296,7 +285,6 @@ if analyze:
             unsafe_allow_html=True,
         )
 
-# Minimal footer reflecting the live Exp_10 model
 st.markdown(
     """
     <div class="fg-footer">
