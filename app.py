@@ -17,9 +17,9 @@ st.markdown(
         [data-testid="stSidebar"], [data-testid="collapsedControl"] { display: none !important; }
         #MainMenu, footer, header { visibility: hidden; }
 
-        /* Layered light canvas */
+        /* Airy blue-tinted light canvas */
         .stApp {
-            background-color: #F8FAFC;
+            background: linear-gradient(160deg, #EEF2FF 0%, #F8FAFC 45%, #F0FDF4 100%);
             color: #0F172A;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
         }
@@ -34,116 +34,120 @@ st.markdown(
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-bottom: 1.25rem;
-            margin-bottom: 1.75rem;
-            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 1.15rem;
+            margin-bottom: 1.6rem;
+            border-bottom: 1px solid #DBEAFE;
         }
         .fg-brand {
             display: flex;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.7rem;
         }
         .fg-logo {
-            width: 30px;
-            height: 30px;
-            border-radius: 7px;
-            background: #0F172A;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
             color: #FFFFFF;
             font-weight: 700;
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             display: flex;
             align-items: center;
             justify-content: center;
             letter-spacing: 0.03em;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
         }
         .fg-brand-name {
-            font-size: 1.02rem;
-            font-weight: 650;
+            font-size: 1.08rem;
+            font-weight: 700;
             color: #0F172A;
             letter-spacing: -0.015em;
         }
         .fg-model-pill {
-            font-size: 0.73rem;
-            font-weight: 500;
-            color: #475569;
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            padding: 0.25rem 0.65rem;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #3730A3;
+            background: #EEF2FF;
+            border: 1px solid #C7D2FE;
+            padding: 0.3rem 0.75rem;
             border-radius: 999px;
         }
 
         /* Hero text */
         .fg-hero-title {
-            font-size: 1.85rem;
-            font-weight: 700;
-            color: #0F172A;
+            font-size: 1.95rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 55%, #4F46E5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             letter-spacing: -0.025em;
             line-height: 1.2;
             margin-bottom: 0.45rem;
         }
         .fg-hero-sub {
             font-size: 0.96rem;
-            color: #64748B;
+            color: #475569;
             line-height: 1.55;
             margin-bottom: 1.5rem;
         }
 
-        /* Elevated composer card wrapper */
+        /* Section label */
         .fg-section-label {
             font-size: 0.78rem;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #64748B;
-            margin-bottom: 0.5rem;
+            letter-spacing: 0.06em;
+            color: #1D4ED8;
+            margin-bottom: 0.45rem;
         }
 
         /* Text area */
         .stTextArea textarea {
             background-color: #FFFFFF !important;
             color: #0F172A !important;
-            border: 1px solid #CBD5E1 !important;
-            border-radius: 10px !important;
+            border: 1.5px solid #BFDBFE !important;
+            border-radius: 12px !important;
             font-size: 0.94rem !important;
             line-height: 1.6 !important;
-            padding: 1rem 1.1rem !important;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+            padding: 1rem 1.15rem !important;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.06) !important;
         }
         .stTextArea textarea:focus {
             border-color: #2563EB !important;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14) !important;
         }
 
         /* Buttons */
         .stButton > button {
             background-color: #FFFFFF !important;
-            color: #334155 !important;
-            border: 1px solid #CBD5E1 !important;
-            border-radius: 8px !important;
+            color: #1E3A8A !important;
+            border: 1px solid #BFDBFE !important;
+            border-radius: 9px !important;
             font-size: 0.84rem !important;
-            font-weight: 500 !important;
-            padding: 0.48rem 0.95rem !important;
+            font-weight: 600 !important;
+            padding: 0.5rem 0.95rem !important;
             white-space: nowrap !important;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 1px 3px rgba(37, 99, 235, 0.06);
             transition: all 0.15s ease;
         }
         .stButton > button:hover {
-            background-color: #F1F5F9 !important;
-            border-color: #94A3B8 !important;
-            color: #0F172A !important;
+            background-color: #EFF6FF !important;
+            border-color: #3B82F6 !important;
+            color: #1D4ED8 !important;
+            transform: translateY(-1px);
         }
         .stButton > button[kind="primary"] {
-            background-color: #0F172A !important;
+            background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%) !important;
             color: #FFFFFF !important;
-            border: 1px solid #0F172A !important;
+            border: none !important;
             font-weight: 600 !important;
-            padding: 0.65rem 1.2rem !important;
-            font-size: 0.92rem !important;
-            box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+            padding: 0.7rem 1.25rem !important;
+            font-size: 0.94rem !important;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28) !important;
         }
         .stButton > button[kind="primary"]:hover {
-            background-color: #1E293B !important;
-            border-color: #1E293B !important;
+            background: linear-gradient(135deg, #1D4ED8 0%, #4338CA 100%) !important;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35) !important;
         }
 
         /* Result Card */
@@ -151,12 +155,18 @@ st.markdown(
             margin-top: 1.5rem;
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 1.4rem 1.5rem;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+            border-radius: 14px;
+            padding: 1.45rem 1.55rem;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
         }
-        .fg-result-fake { border-top: 3px solid #DC2626; }
-        .fg-result-gen  { border-top: 3px solid #059669; }
+        .fg-result-fake {
+            border-top: 4px solid #DC2626;
+            background: linear-gradient(180deg, #FEF2F2 0%, #FFFFFF 38%);
+        }
+        .fg-result-gen {
+            border-top: 4px solid #059669;
+            background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 38%);
+        }
 
         .fg-result-top {
             display: flex;
@@ -164,122 +174,134 @@ st.markdown(
             align-items: center;
             margin-bottom: 0.35rem;
         }
-        .fg-verdict {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #0F172A;
-            letter-spacing: -0.015em;
-        }
+        .fg-verdict-fake { font-size: 1.25rem; font-weight: 700; color: #991B1B; letter-spacing: -0.015em; }
+        .fg-verdict-gen  { font-size: 1.25rem; font-weight: 700; color: #065F46; letter-spacing: -0.015em; }
+
         .fg-badge {
             font-size: 0.72rem;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            padding: 0.28rem 0.7rem;
+            padding: 0.3rem 0.75rem;
             border-radius: 999px;
         }
-        .fg-badge-fake { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
-        .fg-badge-gen  { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+        .fg-badge-fake { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
+        .fg-badge-gen  { background: #D1FAE5; color: #047857; border: 1px solid #6EE7B7; }
 
         .fg-desc {
-            font-size: 0.9rem;
+            font-size: 0.91rem;
             color: #475569;
             margin-bottom: 1.1rem;
             line-height: 1.5;
         }
 
         /* Risk meter bar */
-        .fg-bar-wrap {
-            margin-bottom: 1.15rem;
-        }
+        .fg-bar-wrap { margin-bottom: 1.2rem; }
         .fg-bar-labels {
             display: flex;
             justify-content: space-between;
-            font-size: 0.74rem;
-            color: #64748B;
+            font-size: 0.76rem;
+            color: #475569;
             margin-bottom: 0.35rem;
-            font-weight: 500;
+            font-weight: 600;
         }
         .fg-bar-track {
             width: 100%;
-            height: 8px;
+            height: 10px;
             background: #E2E8F0;
             border-radius: 999px;
             overflow: hidden;
         }
         .fg-bar-fill-fake {
             height: 100%;
-            background: linear-gradient(90deg, #F59E0B, #DC2626);
+            background: linear-gradient(90deg, #F59E0B 0%, #EF4444 60%, #B91C1C 100%);
             border-radius: 999px;
         }
         .fg-bar-fill-gen {
             height: 100%;
-            background: linear-gradient(90deg, #10B981, #059669);
+            background: linear-gradient(90deg, #34D399 0%, #10B981 60%, #059669 100%);
             border-radius: 999px;
         }
 
-        /* Metrics row */
+        /* Tinted Metrics tiles */
         .fg-metrics {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid #F1F5F9;
+            gap: 0.85rem;
+            padding-top: 0.25rem;
+        }
+        .fg-metric-tile {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 0.75rem 0.9rem;
         }
         .fg-metric-label {
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: #64748B;
             margin-bottom: 0.2rem;
-            font-weight: 500;
+            font-weight: 600;
         }
         .fg-metric-val {
-            font-size: 1.05rem;
-            font-weight: 650;
+            font-size: 1.08rem;
+            font-weight: 700;
             color: #0F172A;
             font-variant-numeric: tabular-nums;
         }
 
         .fg-note {
-            margin-top: 0.9rem;
-            padding: 0.75rem 0.95rem;
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-radius: 8px;
-            font-size: 0.79rem;
-            color: #64748B;
+            margin-top: 0.95rem;
+            padding: 0.8rem 1rem;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: #1E40AF;
             line-height: 1.5;
         }
 
-        /* Benchmark footer strip */
+        /* Colorful benchmark strip */
         .fg-stats-strip {
             margin-top: 2.25rem;
-            padding: 1rem 1.25rem;
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 10px;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-            text-align: center;
+            gap: 0.9rem;
         }
+        .fg-stat-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 1rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+        .fg-stat-blue   { border-top: 3px solid #2563EB; }
+        .fg-stat-indigo { border-top: 3px solid #4F46E5; }
+        .fg-stat-green  { border-top: 3px solid #059669; }
+
         .fg-stat-num {
-            font-size: 1rem;
-            font-weight: 700;
+            font-size: 1.15rem;
+            font-weight: 800;
             color: #0F172A;
             font-variant-numeric: tabular-nums;
         }
+        .fg-stat-blue .fg-stat-num   { color: #1D4ED8; }
+        .fg-stat-indigo .fg-stat-num { color: #4338CA; }
+        .fg-stat-green .fg-stat-num  { color: #047857; }
+
         .fg-stat-lbl {
-            font-size: 0.73rem;
+            font-size: 0.74rem;
             color: #64748B;
-            margin-top: 0.1rem;
+            margin-top: 0.15rem;
+            font-weight: 500;
         }
         .fg-footer {
-            margin-top: 1.25rem;
+            margin-top: 1.35rem;
             text-align: center;
             font-size: 0.76rem;
-            color: #94A3B8;
+            color: #64748B;
         }
     </style>
     """,
@@ -331,7 +353,7 @@ st.markdown(
             <div class="fg-logo">FG</div>
             <div class="fg-brand-name">FraudGuard</div>
         </div>
-        <div class="fg-model-pill">Model: Exp_10 · LinearSVC (EMSCAD + Synthetic)</div>
+        <div class="fg-model-pill">Exp_10 · LinearSVC (EMSCAD + Synthetic)</div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -383,6 +405,7 @@ if st.button("Analyze posting", type="primary", use_container_width=True):
 
         if is_fake:
             card_cls = "fg-result fg-result-fake"
+            verdict_cls = "fg-verdict-fake"
             badge_cls = "fg-badge fg-badge-fake"
             badge_txt = "High Risk"
             verdict = "Potentially Fraudulent"
@@ -390,6 +413,7 @@ if st.button("Analyze posting", type="primary", use_container_width=True):
             bar_cls = "fg-bar-fill-fake"
         else:
             card_cls = "fg-result fg-result-gen"
+            verdict_cls = "fg-verdict-gen"
             badge_cls = "fg-badge fg-badge-gen"
             badge_txt = "Low Risk"
             verdict = "Likely Genuine"
@@ -400,7 +424,7 @@ if st.button("Analyze posting", type="primary", use_container_width=True):
             f"""
             <div class="{card_cls}">
                 <div class="fg-result-top">
-                    <div class="fg-verdict">{verdict}</div>
+                    <div class="{verdict_cls}">{verdict}</div>
                     <span class="{badge_cls}">{badge_txt}</span>
                 </div>
                 <div class="fg-desc">{desc}</div>
@@ -414,15 +438,15 @@ if st.button("Analyze posting", type="primary", use_container_width=True):
                     </div>
                 </div>
                 <div class="fg-metrics">
-                    <div>
+                    <div class="fg-metric-tile">
                         <div class="fg-metric-label">Risk Index</div>
                         <div class="fg-metric-val">{risk_pct:.1f}%</div>
                     </div>
-                    <div>
+                    <div class="fg-metric-tile">
                         <div class="fg-metric-label">Decision Margin</div>
                         <div class="fg-metric-val">{score:+.4f}</div>
                     </div>
-                    <div>
+                    <div class="fg-metric-tile">
                         <div class="fg-metric-label">Tokens Analyzed</div>
                         <div class="fg-metric-val">{token_count}</div>
                     </div>
@@ -436,19 +460,19 @@ if st.button("Analyze posting", type="primary", use_container_width=True):
             unsafe_allow_html=True,
         )
 
-# Clean benchmark strip
+# Colorful benchmark cards
 st.markdown(
     """
     <div class="fg-stats-strip">
-        <div>
+        <div class="fg-stat-card fg-stat-blue">
             <div class="fg-stat-num">0.8571</div>
             <div class="fg-stat-lbl">PK Pilot F1-Score</div>
         </div>
-        <div>
+        <div class="fg-stat-card fg-stat-indigo">
             <div class="fg-stat-num">0.8437</div>
             <div class="fg-stat-lbl">EMSCAD Test PR-AUC</div>
         </div>
-        <div>
+        <div class="fg-stat-card fg-stat-green">
             <div class="fg-stat-num">0 / 8</div>
             <div class="fg-stat-lbl">False Positives (PK Set)</div>
         </div>
