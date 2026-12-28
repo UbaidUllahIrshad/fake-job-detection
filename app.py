@@ -10,160 +10,276 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Force clean light mode, hide sidebar & Streamlit chrome
 st.markdown(
     """
     <style>
-        /* Hide sidebar & default menu completely */
+        /* Hide sidebar & default Streamlit chrome */
         [data-testid="stSidebar"], [data-testid="collapsedControl"] { display: none !important; }
         #MainMenu, footer, header { visibility: hidden; }
 
-        /* Light mode canvas */
+        /* Layered light canvas */
         .stApp {
-            background-color: #FFFFFF;
-            color: #18181B;
+            background-color: #F8FAFC;
+            color: #0F172A;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
         }
         .block-container {
-            max-width: 740px;
-            padding-top: 3.5rem;
+            max-width: 820px;
+            padding-top: 2rem;
             padding-bottom: 3rem;
         }
 
-        /* Header */
-        .fg-title {
-            font-size: 1.7rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: #09090B;
-            margin-bottom: 0.25rem;
-        }
-        .fg-subtitle {
-            font-size: 0.93rem;
-            color: #52525B;
+        /* Top bar */
+        .fg-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 1.25rem;
             margin-bottom: 1.75rem;
-            line-height: 1.5;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .fg-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .fg-logo {
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            background: #0F172A;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.03em;
+        }
+        .fg-brand-name {
+            font-size: 1.02rem;
+            font-weight: 650;
+            color: #0F172A;
+            letter-spacing: -0.015em;
+        }
+        .fg-model-pill {
+            font-size: 0.73rem;
+            font-weight: 500;
+            color: #475569;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        /* Hero text */
+        .fg-hero-title {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #0F172A;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            margin-bottom: 0.45rem;
+        }
+        .fg-hero-sub {
+            font-size: 0.96rem;
+            color: #64748B;
+            line-height: 1.55;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Elevated composer card wrapper */
+        .fg-section-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748B;
+            margin-bottom: 0.5rem;
         }
 
         /* Text area */
         .stTextArea textarea {
-            background-color: #FAFAFA !important;
-            color: #18181B !important;
-            border: 1px solid #D4D4D8 !important;
-            border-radius: 6px !important;
-            font-size: 0.93rem !important;
-            line-height: 1.55 !important;
-            padding: 0.9rem !important;
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 10px !important;
+            font-size: 0.94rem !important;
+            line-height: 1.6 !important;
+            padding: 1rem 1.1rem !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
         }
         .stTextArea textarea:focus {
-            border-color: #18181B !important;
-            background-color: #FFFFFF !important;
-            box-shadow: none !important;
+            border-color: #2563EB !important;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
         }
 
         /* Buttons */
         .stButton > button {
             background-color: #FFFFFF !important;
-            color: #27272A !important;
-            border: 1px solid #D4D4D8 !important;
-            border-radius: 6px !important;
+            color: #334155 !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 8px !important;
             font-size: 0.84rem !important;
             font-weight: 500 !important;
-            padding: 0.45rem 0.9rem !important;
+            padding: 0.48rem 0.95rem !important;
+            white-space: nowrap !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            transition: all 0.15s ease;
         }
         .stButton > button:hover {
-            background-color: #F4F4F5 !important;
-            border-color: #A1A1AA !important;
+            background-color: #F1F5F9 !important;
+            border-color: #94A3B8 !important;
+            color: #0F172A !important;
         }
         .stButton > button[kind="primary"] {
-            background-color: #18181B !important;
+            background-color: #0F172A !important;
             color: #FFFFFF !important;
-            border: 1px solid #18181B !important;
-            font-weight: 500 !important;
+            border: 1px solid #0F172A !important;
+            font-weight: 600 !important;
+            padding: 0.65rem 1.2rem !important;
+            font-size: 0.92rem !important;
+            box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
         }
         .stButton > button[kind="primary"]:hover {
-            background-color: #27272A !important;
-            border-color: #27272A !important;
+            background-color: #1E293B !important;
+            border-color: #1E293B !important;
         }
 
-        /* Result card */
-        .fg-card {
+        /* Result Card */
+        .fg-result {
             margin-top: 1.5rem;
-            padding: 1.25rem 1.4rem;
-            border-radius: 6px;
-            background-color: #FAFAFA;
-            border: 1px solid #E4E4E7;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 1.4rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
         }
-        .fg-card-fake { border-left: 3px solid #DC2626; }
-        .fg-card-gen  { border-left: 3px solid #059669; }
+        .fg-result-fake { border-top: 3px solid #DC2626; }
+        .fg-result-gen  { border-top: 3px solid #059669; }
 
-        .fg-verdict-row {
+        .fg-result-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 0.35rem;
         }
         .fg-verdict {
-            font-size: 1.12rem;
-            font-weight: 600;
-            color: #09090B;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0F172A;
+            letter-spacing: -0.015em;
         }
         .fg-badge {
             font-size: 0.72rem;
             font-weight: 600;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
-            padding: 0.2rem 0.55rem;
-            border-radius: 4px;
+            padding: 0.28rem 0.7rem;
+            border-radius: 999px;
         }
         .fg-badge-fake { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
         .fg-badge-gen  { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
 
         .fg-desc {
-            font-size: 0.88rem;
-            color: #52525B;
-            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 1.1rem;
+            line-height: 1.5;
         }
 
-        /* Metrics strip */
+        /* Risk meter bar */
+        .fg-bar-wrap {
+            margin-bottom: 1.15rem;
+        }
+        .fg-bar-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            color: #64748B;
+            margin-bottom: 0.35rem;
+            font-weight: 500;
+        }
+        .fg-bar-track {
+            width: 100%;
+            height: 8px;
+            background: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .fg-bar-fill-fake {
+            height: 100%;
+            background: linear-gradient(90deg, #F59E0B, #DC2626);
+            border-radius: 999px;
+        }
+        .fg-bar-fill-gen {
+            height: 100%;
+            background: linear-gradient(90deg, #10B981, #059669);
+            border-radius: 999px;
+        }
+
+        /* Metrics row */
         .fg-metrics {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 0.75rem;
-            border-top: 1px solid #E4E4E7;
-            padding-top: 0.9rem;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #F1F5F9;
         }
         .fg-metric-label {
             font-size: 0.72rem;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #71717A;
-            margin-bottom: 0.15rem;
+            letter-spacing: 0.05em;
+            color: #64748B;
+            margin-bottom: 0.2rem;
+            font-weight: 500;
         }
         .fg-metric-val {
-            font-size: 0.98rem;
-            font-weight: 600;
-            color: #09090B;
+            font-size: 1.05rem;
+            font-weight: 650;
+            color: #0F172A;
             font-variant-numeric: tabular-nums;
         }
 
-        /* Footer & disclaimer */
-        .fg-disclaimer {
+        .fg-note {
             margin-top: 0.9rem;
-            font-size: 0.78rem;
-            color: #71717A;
+            padding: 0.75rem 0.95rem;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 0.79rem;
+            color: #64748B;
             line-height: 1.5;
         }
+
+        /* Benchmark footer strip */
+        .fg-stats-strip {
+            margin-top: 2.25rem;
+            padding: 1rem 1.25rem;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            text-align: center;
+        }
+        .fg-stat-num {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0F172A;
+            font-variant-numeric: tabular-nums;
+        }
+        .fg-stat-lbl {
+            font-size: 0.73rem;
+            color: #64748B;
+            margin-top: 0.1rem;
+        }
         .fg-footer {
-            margin-top: 2.5rem;
-            padding-top: 1rem;
-            border-top: 1px solid #E4E4E7;
+            margin-top: 1.25rem;
+            text-align: center;
             font-size: 0.76rem;
-            color: #71717A;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.5rem;
+            color: #94A3B8;
         }
     </style>
     """,
@@ -207,15 +323,32 @@ SAMPLE_SCAM = (
     "to a personal mobile account number for ID card processing before your slot expires."
 )
 
-st.markdown('<div class="fg-title">FraudGuard</div>', unsafe_allow_html=True)
+# Top nav bar
 st.markdown(
-    '<div class="fg-subtitle">'
-    'Screening tool for potentially fraudulent English-language job advertisements.'
+    """
+    <div class="fg-nav">
+        <div class="fg-brand">
+            <div class="fg-logo">FG</div>
+            <div class="fg-brand-name">FraudGuard</div>
+        </div>
+        <div class="fg-model-pill">Model: Exp_10 · LinearSVC (EMSCAD + Synthetic)</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+# Hero
+st.markdown('<div class="fg-hero-title">Verify a job advertisement</div>', unsafe_allow_html=True)
+st.markdown(
+    '<div class="fg-hero-sub">'
+    'Cross-domain NLP screening for English-language job postings across international '
+    'and Pakistani recruitment formats.'
     '</div>',
     unsafe_allow_html=True,
 )
 
-c1, c2, c3, _ = st.columns([1.4, 1.3, 0.8, 2.5])
+# Action buttons (widened so zero text truncates)
+c1, c2, c3, _ = st.columns([2.0, 1.8, 0.9, 1.3])
 with c1:
     if st.button("Load genuine sample", use_container_width=True):
         st.session_state.job_text = SAMPLE_GENUINE
@@ -226,11 +359,14 @@ with c3:
     if st.button("Clear", use_container_width=True):
         st.session_state.job_text = ""
 
+st.markdown('<div style="height: 0.35rem;"></div>', unsafe_allow_html=True)
+st.markdown('<div class="fg-section-label">Job Posting Text</div>', unsafe_allow_html=True)
+
 text_input = st.text_area(
-    "Job advertisement text",
+    "Job Posting Text",
     value=st.session_state.job_text,
-    height=190,
-    placeholder="Paste the job title, description, requirements, and application instructions...",
+    height=195,
+    placeholder="Paste the job title, description, requirements, salary details, and application instructions...",
     label_visibility="collapsed",
 )
 st.session_state.job_text = text_input
@@ -246,22 +382,37 @@ if st.button("Analyze posting", type="primary", use_container_width=True):
         token_count = len(cleaned.split())
 
         if is_fake:
-            card_cls, badge_cls, badge_txt = "fg-card fg-card-fake", "fg-badge fg-badge-fake", "High Risk"
+            card_cls = "fg-result fg-result-fake"
+            badge_cls = "fg-badge fg-badge-fake"
+            badge_txt = "High Risk"
             verdict = "Potentially Fraudulent"
-            desc = "The text matches linguistic or payment-request patterns associated with recruitment scams."
+            desc = "This posting shares linguistic or advance-fee patterns strongly associated with recruitment scams."
+            bar_cls = "fg-bar-fill-fake"
         else:
-            card_cls, badge_cls, badge_txt = "fg-card fg-card-gen", "fg-badge fg-badge-gen", "Low Risk"
+            card_cls = "fg-result fg-result-gen"
+            badge_cls = "fg-badge fg-badge-gen"
+            badge_txt = "Low Risk"
             verdict = "Likely Genuine"
-            desc = "The posting aligns with standard professional recruitment language."
+            desc = "This posting aligns with standard professional and institutional recruitment language."
+            bar_cls = "fg-bar-fill-gen"
 
         st.markdown(
             f"""
             <div class="{card_cls}">
-                <div class="fg-verdict-row">
+                <div class="fg-result-top">
                     <div class="fg-verdict">{verdict}</div>
                     <span class="{badge_cls}">{badge_txt}</span>
                 </div>
                 <div class="fg-desc">{desc}</div>
+                <div class="fg-bar-wrap">
+                    <div class="fg-bar-labels">
+                        <span>Estimated Fraud Risk</span>
+                        <span>{risk_pct:.1f}%</span>
+                    </div>
+                    <div class="fg-bar-track">
+                        <div class="{bar_cls}" style="width: {max(risk_pct, 2)}%;"></div>
+                    </div>
+                </div>
                 <div class="fg-metrics">
                     <div>
                         <div class="fg-metric-label">Risk Index</div>
@@ -277,19 +428,33 @@ if st.button("Analyze posting", type="primary", use_container_width=True):
                     </div>
                 </div>
             </div>
-            <div class="fg-disclaimer">
-                Note: This output is a statistical screening indicator, not definitive proof of fraud or legitimacy.
-                Always verify employers through official portals and never send advance fees.
+            <div class="fg-note">
+                <strong>Disclaimer:</strong> This output is a statistical screening indicator, not definitive proof of fraud or legitimacy.
+                Always verify employers through official portals and never pay upfront registration or processing fees.
             </div>
             """,
             unsafe_allow_html=True,
         )
 
+# Clean benchmark strip
 st.markdown(
     """
+    <div class="fg-stats-strip">
+        <div>
+            <div class="fg-stat-num">0.8571</div>
+            <div class="fg-stat-lbl">PK Pilot F1-Score</div>
+        </div>
+        <div>
+            <div class="fg-stat-num">0.8437</div>
+            <div class="fg-stat-lbl">EMSCAD Test PR-AUC</div>
+        </div>
+        <div>
+            <div class="fg-stat-num">0 / 8</div>
+            <div class="fg-stat-lbl">False Positives (PK Set)</div>
+        </div>
+    </div>
     <div class="fg-footer">
-        <span>Model: LinearSVC + Word/Char TF-IDF (EMSCAD + Synthetic)</span>
-        <span>PK Pilot F1: 0.8571 &nbsp;|&nbsp; EMSCAD PR-AUC: 0.8437</span>
+        FraudGuard · BSCS Project, National University of Modern Languages (NUML), Lahore
     </div>
     """,
     unsafe_allow_html=True,
