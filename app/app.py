@@ -323,10 +323,7 @@ st.markdown('<div class="fg-section-label">Job Posting Text</div>', unsafe_allow
 
 text_input = st.text_area(
     "Job Posting Text",
-    value=st.
-
-
-value=st.session_state.job_text,
+    value=st.session_state.job_text,
     height=195,
     placeholder="Paste the job title, description, requirements, salary details, and application instructions...",
     label_visibility="collapsed",
