@@ -63,15 +63,6 @@ st.markdown(
             color: #0F172A;
             letter-spacing: -0.015em;
         }
-        .fg-model-pill {
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: #3730A3;
-            background: #EEF2FF;
-            border: 1px solid #C7D2FE;
-            padding: 0.3rem 0.75rem;
-            border-radius: 999px;
-        }
 
         /* Hero text */
         .fg-hero-title {
@@ -250,59 +241,6 @@ st.markdown(
             color: #0F172A;
             font-variant-numeric: tabular-nums;
         }
-
-        .fg-note {
-            margin-top: 0.95rem;
-            padding: 0.8rem 1rem;
-            background: #EFF6FF;
-            border: 1px solid #BFDBFE;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            color: #1E40AF;
-            line-height: 1.5;
-        }
-
-        /* Colorful benchmark strip */
-        .fg-stats-strip {
-            margin-top: 2.25rem;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.9rem;
-        }
-        .fg-stat-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 1rem 1rem;
-            text-align: center;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-        }
-        .fg-stat-blue   { border-top: 3px solid #2563EB; }
-        .fg-stat-indigo { border-top: 3px solid #4F46E5; }
-        .fg-stat-green  { border-top: 3px solid #059669; }
-
-        .fg-stat-num {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #0F172A;
-            font-variant-numeric: tabular-nums;
-        }
-        .fg-stat-blue .fg-stat-num   { color: #1D4ED8; }
-        .fg-stat-indigo .fg-stat-num { color: #4338CA; }
-        .fg-stat-green .fg-stat-num  { color: #047857; }
-
-        .fg-stat-lbl {
-            font-size: 0.74rem;
-            color: #64748B;
-            margin-top: 0.15rem;
-            font-weight: 500;
-        }
-        .fg-footer {
-            margin-top: 1.35rem;
-            text-align: center;
-            font-size: 0.76rem;
-            color: #64748B;
-        }
     </style>
     """,
     unsafe_allow_html=True,
@@ -345,7 +283,7 @@ SAMPLE_SCAM = (
     "to a personal mobile account number for ID card processing before your slot expires."
 )
 
-# Top nav bar
+# Clean top nav bar (no model pill)
 st.markdown(
     """
     <div class="fg-nav">
@@ -353,7 +291,6 @@ st.markdown(
             <div class="fg-logo">FG</div>
             <div class="fg-brand-name">FraudGuard</div>
         </div>
-        <div class="fg-model-pill">Exp_10 · LinearSVC (EMSCAD + Synthetic)</div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -369,7 +306,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# Action buttons (widened so zero text truncates)
+# Action buttons
 c1, c2, c3, _ = st.columns([2.0, 1.8, 0.9, 1.3])
 with c1:
     if st.button("Load genuine sample", use_container_width=True):
@@ -386,7 +323,10 @@ st.markdown('<div class="fg-section-label">Job Posting Text</div>', unsafe_allow
 
 text_input = st.text_area(
     "Job Posting Text",
-    value=st.session_state.job_text,
+    value=st.
+
+
+value=st.session_state.job_text,
     height=195,
     placeholder="Paste the job title, description, requirements, salary details, and application instructions...",
     label_visibility="collapsed",
@@ -452,34 +392,6 @@ if st.button("Analyze posting", type="primary", use_container_width=True):
                     </div>
                 </div>
             </div>
-            <div class="fg-note">
-                <strong>Disclaimer:</strong> This output is a statistical screening indicator, not definitive proof of fraud or legitimacy.
-                Always verify employers through official portals and never pay upfront registration or processing fees.
-            </div>
             """,
             unsafe_allow_html=True,
         )
-
-# Colorful benchmark cards
-st.markdown(
-    """
-    <div class="fg-stats-strip">
-        <div class="fg-stat-card fg-stat-blue">
-            <div class="fg-stat-num">0.8571</div>
-            <div class="fg-stat-lbl">PK Pilot F1-Score</div>
-        </div>
-        <div class="fg-stat-card fg-stat-indigo">
-            <div class="fg-stat-num">0.8437</div>
-            <div class="fg-stat-lbl">EMSCAD Test PR-AUC</div>
-        </div>
-        <div class="fg-stat-card fg-stat-green">
-            <div class="fg-stat-num">0 / 8</div>
-            <div class="fg-stat-lbl">False Positives (PK Set)</div>
-        </div>
-    </div>
-    <div class="fg-footer">
-        FraudGuard · BSCS Project, National University of Modern Languages (NUML), Lahore
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
